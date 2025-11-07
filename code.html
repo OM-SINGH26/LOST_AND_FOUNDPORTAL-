@@ -1,0 +1,826 @@
+<!-- --- HTML Document Structure --- -->
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- --- Head Section --- -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</script>
+    
+    <!-- --- Inline Styles --- -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #7a559f 100%);
+        }
+        .hero-bg {
+            background-image: url("CU_IMAGE.jpg");
+            background-color: rgba(57, 55, 55, 0.5);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: overlay;
+            height: 80vh;
+            width: 100%;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .item-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .tabs-container {
+            border-bottom: 2px solid #edf2f7;
+        }
+        .tab-active {
+            border-bottom: 3px solid #667eea;
+            color: #667eea;
+        }
+
+        /* Glowing button styles */
+        .glow-btn {
+            margin: 10px;
+            padding: 15px 40px;
+            border: none;
+            outline: none;
+            color: #FFF;
+            cursor: pointer;
+            position: relative;
+            z-index: 0;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .glow-btn::after {
+            content: "";
+            z-index: -1;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            left: 0;
+            top: 0;
+            border-radius: 10px;
+        }
+        /* glow */
+        .glow-btn::before {
+            content: "";
+            background: linear-gradient(
+                45deg,
+                #3f57a5, #de9254, #ece813, #48FF00,
+                #00FFD5, #43c2bd, #FF00C8, #f00a0a
+            );
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            background-size: 600%;
+            z-index: -1;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            filter: blur(8px);
+            animation: glowing 20s linear infinite;
+            transition: opacity .3s ease-in-out;
+            border-radius: 10px;
+            opacity: 0;
+        }
+
+        @keyframes glowing {
+            0% {background-position: 0 0;}
+            50% {background-position: 400% 0;}
+            100% {background-position: 0 0;}
+        }
+
+        /* hover */
+        .glow-btn:hover::before {
+            opacity: 1;
+        }
+
+        .glow-btn:active:after {
+            background: transparent;
+        }
+
+        .glow-btn:active {
+            color: #000;
+            font-weight: bold;
+        }
+
+        .carouse1 {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: flex;
+            overflow: hidden;
+            z-index: -1;
+            
+        }
+        .carouse1::-webkit-scrollbar {
+            display: none;
+        }
+        .group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.01em;
+            animation: spin 15s infinite linear;
+            padding-right: 0.5em;
+        }
+        .card {
+            flex: 0 0 14em;
+            height: 12.5em;
+            padding: 1em;
+            background: none;
+            font-size: 3rem;
+            border-radius: .2em;
+            text-align: center;
+            align-content: center;
+        }
+        .card img {
+             width: 100%;
+             height: 100%;
+             object-fit: cover;
+             border-radius: .2em;
+}
+
+
+        @keyframes spin {
+            from {translate: 0;}
+            to {translate: -100%;}
+        }
+
+        /* White button variant */
+        .glow-btn-white::after {
+            background-color: #fff;
+        }
+        .glow-btn-white {
+            color: #000;
+        }
+        .glow-btn-white:active {
+            color: #fff;
+        }
+
+        /* Narrow button variant */
+        .glow-btn-narrow {
+            padding: 15px 20px;
+        }
+    </style>
+</head>
+<!-- --- Body Section --- -->
+<body class="min-h-screen">
+
+    <!-- --- Navigation Section --- -->
+    <nav class="gradient-bg text-white shadow-lg relative">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-2xl font-bold">Campus Lost & Found</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#report" class="hover:text-blue-200 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded transition">Report Item</a>
+                    <a href="#browse" class="hover:text-blue-200 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded transition">Browse Items</a>
+                    <a href="#about" class="hover:text-blue-200 hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded transition">About</a>
+                </div>
+                <button class="md:hidden focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+            <img src="logo.jpg" alt="Campus Logo" class="absolute top-2 right-4 h-14 w-10 rounded hidden md:block">
+        </div>
+    </nav>
+
+    <!-- --- Hero Section --- -->
+    <section class="gradient-bg hero-bg text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Lost Something on Campus?</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto tracking-wider">Our portal helps reunite lost items with their owners quickly and efficiently.</p>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#report" class="glow-btn glow-btn-white bg-white text-indigo-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition w-48 text-center">Report Lost Item</a>
+                <a href="#browse" class="glow-btn bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition w-48 flex justify-center items-center whitespace-nowrap">Browse Found Items</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Main Content --- -->
+    <main class="container mx-auto px-4 py-12">
+
+        <!-- --- Report Section --- -->
+        <section id="report" class="mb-16 relative">
+            <h2 class="text-3xl font-bold mb-8 text-center text-gray-800">Report a Lost or Found Item</h2>
+            <div class="carouse1">
+                <div class="group">
+                    <div class="card"><img src="11.jpg" alt="image 1"></div>
+                    <div class="card"><img src="22.jpg" alt="image 2"></div>
+                    <div class="card"><img src="33.jpg" alt="image 3"></div>
+                    <div class="card"><img src="44.jpg" alt="image 4"></div>
+                    <div class="card"><img src="55.jpg" alt="image 5"></div>
+                    <div class="card"><img src="66.jpg" alt="image 6"></div>
+                    <div class="card"><img src="77.jpg" alt="image 6"></div>
+                    <div class="card"><img src="88.jpg" alt="image 6"></div>
+                </div>
+                 <div aria-hidden class="group">
+                    <div class="card"><img src="11.jpg" alt="image 1"></div>
+                    <div class="card"><img src="22.jpg" alt="image 2"></div>
+                    <div class="card"><img src="33.jpg" alt="image 3"></div>
+                    <div class="card"><img src="44.jpg" alt="image 4"></div>
+                    <div class="card"><img src="55.jpg" alt="image 5"></div>
+                    <div class="card"><img src="66.jpg" alt="image 6"></div>
+                    <div class="card"><img src="77.jpg" alt="image 6"></div>
+                    <div class="card"><img src="88.jpg" alt="image 6"></div>
+                </div>
+            </div>
+            <div class="max-w-3xl mx-auto bg-transparent backdrop-blur-md rounded-xl card-shadow overflow-hidden relative z-10">
+                <div class="tabs-container flex">
+                    <button id="lost-tab" class="tab-active flex-1 py-4 font-medium text-center">I Lost Something</button>
+                    <button id="found-tab" class="flex-1 py-4 font-medium text-center">I Found Something</button>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <!-- Lost Item Form -->
+                    <form id="lost-form" class="space-y-6 transition-opacity duration-300 opacity-100">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="lost-item" class="block text-gray-700 font-medium mb-2">What did you lose?</label>
+                                <input type="text" id="lost-item" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g. Wallet, Phone, Keys">
+                            </div>
+                            <div>
+                                <label for="lost-category" class="block text-gray-700 font-medium mb-2">Item Category</label>
+                                <select id="lost-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Category</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="documents">Documents</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="valuables">Valuables</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lost-description" class="block text-gray-700 font-medium mb-2">Detailed Description</label>
+                            <textarea id="lost-description" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Provide detailed description including brand, color, distinguishing features"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="lost-location" class="block text-gray-700 font-medium mb-2">Location Lost</label>
+                                <select id="lost-location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Location</option>
+                                    <option value="library">Library</option>
+                                    <option value="cafeteria">Cafeteria</option>
+                                    <option value="auditorium">Auditorium</option>
+                                    <option value="gym">Gym</option>
+                                    <option value="dorm">Dormitory</option>
+                                    <option value="parking">Parking Lot</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="lost-date" class="block text-gray-700 font-medium mb-2">Date Lost</label>
+                                <input type="date" id="lost-date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label for="lost-time" class="block text-gray-700 font-medium mb-2">Approximate Time</label>
+                                <input type="time" id="lost-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="lost-name" class="block text-gray-700 font-medium mb-2">Your Full Name</label>
+                                <input type="text" id="lost-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Full Name">
+                            </div>
+                            <div>
+                                <label for="lost-contact" class="block text-gray-700 font-medium mb-2">Contact Information</label>
+                                <input type="text" id="lost-contact" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Email or Phone">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Submit Report</button>
+                        </div>
+                    </form>
+                    
+                    <!-- Found Item Form -->
+                    <form id="found-form" class="space-y-6 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="found-item" class="block text-gray-700 font-medium mb-2">Item Name</label>
+                                <input type="text" id="found-item" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="e.g. Wallet, Phone, Keys">
+                            </div>
+                            <div>
+                                <label for="found-category" class="block text-gray-700 font-medium mb-2">Category</label>
+                                <select id="found-category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Category</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="clothing">Clothing</option>
+                                    <option value="documents">Documents</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="valuables">Valuables</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="found-description" class="block text-gray-700 font-medium mb-2">Description</label>
+                            <textarea id="found-description" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Provide detailed description including brand, color, distinguishing features"></textarea>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="found-location" class="block text-gray-700 font-medium mb-2">Where Found?</label>
+                                <select id="found-location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Location</option>
+                                    <option value="library">Library</option>
+                                    <option value="cafeteria">Cafeteria</option>
+                                    <option value="auditorium">Auditorium</option>
+                                    <option value="gym">Gym</option>
+                                    <option value="dorm">Dormitory</option>
+                                    <option value="parking">Parking Lot</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="found-date" class="block text-gray-700 font-medium mb-2">Date Found</label>
+                                <input type="date" id="found-date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label for="found-time" class="block text-gray-700 font-medium mb-2">Approx. Time</label>
+                                <input type="time" id="found-time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="found-image" class="block text-gray-700 font-medium mb-2">Item Photo</label>
+                            <input type="file" id="found-image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="found-name" class="block text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="found-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Full Name">
+                            </div>
+                            <div>
+                                <label for="found-contact" class="block text-gray-700 font-medium mb-2">Contact Info</label>
+                                <input type="text" id="found-contact" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Email or Phone">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Submit Found Item</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- --- Browse Items Section --- -->
+        <section id="browse" class="mb-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 md:mb-0">Browse Lost & Found Items</h2>
+                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+                    <input type="text" id="search-input" placeholder="Search by item name or description..." class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <select id="filter-category" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="documents">Documents</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="valuables">Valuables</option>
+                        </select>
+                        <select id="filter-location" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">All Locations</option>
+                            <option value="library">Library</option>
+                            <option value="cafeteria">Cafeteria</option>
+                            <option value="auditorium">Auditorium</option>
+                            <option value="gym">Gym</option>
+                            <option value="dorm">Dormitory</option>
+                            <option value="parking">Parking Lot</option>
+                        </select>
+                        <select id="filter-status" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="lost">Lost Items</option>
+                            <option value="found">Found Items</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+                <div id="items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Item cards will be dynamically inserted here -->
+                </div>
+            
+            <div class="flex justify-center mt-10">
+                <button class="bg-white text-indigo-600 px-6 py-2 rounded-lg border border-indigo-600 font-medium hover:bg-indigo-50 transition">Load More</button>
+            </div>
+        </section>
+
+        <!-- --- About Section --- -->
+        <section id="about" class="bg-white rounded-xl card-shadow p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">About Our Lost & Found Portal</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-700">Our Mission</h3>
+                    <p class="text-gray-600 mb-6">We strive to reunite lost items with their owners quickly and efficiently, reducing stress and inconvenience for our campus community members. Our portal serves as a centralized platform to report and discover lost items across all campus locations.</p>
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-700">How It Works</h3>
+                    <ol class="list-decimal pl-5 space-y-3 text-gray-600">
+                        <li>Report lost or found items through our simple forms</li>
+                        <li>Browse current listings with powerful filters</li>
+                        <li>Claim items by verifying ownership details</li>
+                        <li>Arrange pickup at designated campus locations</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-700">Success Stories</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-indigo-500 pl-4">
+                            <p class="text-gray-800 font-medium">Reunited within 2 hours!</p>
+                            <p class="text-gray-600">"I lost my laptop charger in the library and got a notification from the portal that it was found before I even got back to my dorm!" - Sarah J., Computer Science</p>
+                        </div>
+                        <div class="border-l-4 border-indigo-500 pl-4">
+                            <p class="text-gray-800 font-medium">Semester-saving recovery</p>
+                            <p class="text-gray-600">"My thesis notebook was found by a kind soul who saw my panicked post on the portal. Saved me months of work!" - Michael T., Biology</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold mt-8 mb-4 text-indigo-700">Tips for Success</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                        <li>Be as detailed as possible in your descriptions</li>
+                        <li>Check for your item in multiple categories</li>
+                        <li>Provide current contact information</li>
+                        <li>Report items as soon as you realize they're missing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- --- Footer Section --- -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Campus Lost & Found</h3>
+                    <p class="text-gray-400">Helping reunite lost items with their owners since 2025.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#report" class="text-gray-400 hover:text-white transition">Report Item</a></li>
+                        <li><a href="#browse" class="text-gray-400 hover:text-white transition">Browse Items</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">lostandfound6352@gmail.com</li>
+                        <li class="text-gray-400">91 6323661363</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="https://x.com/and_lost1072" class="text-gray-400 hover:text-white transition">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/lost_and_found_2025/" class="text-gray-400 hover:text-white transition">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </a>
+                        <a href="mailto:lostandfound6352@gmail.com" class="text-gray-400 hover:text-white transition">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Campus Lost & Found Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- Modals --- -->
+
+    <!-- --- Success Modal --- -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full">
+            <div class="flex justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-2">Success!</h3>
+            <p id="success-message" class="text-gray-600 text-center mb-6">Your report has been successfully submitted.</p>
+            <div class="flex justify-center">
+                <button id="modal-close" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-indigo-700 transition focus:outline-none focus:ring-2 focus:ring-indigo-500">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- Item Details/Claim Modal --- -->
+    <div id="item-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full max-h-96 overflow-y-auto">
+            <h3 class="text-xl font-bold mb-4 text-gray-800" id="modal-item-name"></h3>
+            <img id="modal-item-image" src="" alt="Item Image" class="w-full h-48 object-cover rounded-lg mb-4">
+            <p class="text-gray-600 mb-2"><strong>Description:</strong> <span id="modal-item-description"></span></p>
+            <p class="text-gray-600 mb-2"><strong>Location:</strong> <span id="modal-item-location"></span></p>
+            <p class="text-gray-600 mb-2"><strong>Date:</strong> <span id="modal-item-date"></span></p>
+            <p class="text-gray-600 mb-2"><strong>Status:</strong> <span id="modal-item-status"></span></p>
+            <p class="text-gray-600 mb-2"><strong>Contact:</strong> <span id="modal-item-contact"></span></p>
+            <form id="claim-form" class="mt-4 space-y-4">
+                <input type="hidden" id="modal-item-id">
+                <div>
+                    <label for="claimer-name" class="block text-sm font-medium text-gray-700">Your Name</label>
+                    <input type="text" id="claimer-name" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div>
+                    <label for="claimer-contact" class="block text-sm font-medium text-gray-700">Your Contact</label>
+                    <input type="email" id="claimer-contact" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700">Submit Claim</button>
+            </form>
+            <button id="close-modal" class="mt-4 w-full text-gray-500 hover:text-gray-700">Close</button>
+        </div>
+    </div>
+
+    <!-- --- JavaScript Section --- -->
+    <script>
+
+        // --- Tab Switching Functionality ---
+        document.getElementById('lost-tab').addEventListener('click', function() {
+            document.getElementById('lost-form').classList.remove('hidden');
+            document.getElementById('found-form').classList.add('hidden');
+            document.getElementById('lost-tab').classList.add('tab-active');
+            document.getElementById('found-tab').classList.remove('tab-active');
+        });
+        
+        document.getElementById('found-tab').addEventListener('click', function() {
+            document.getElementById('found-form').classList.remove('hidden');
+            document.getElementById('lost-form').classList.add('hidden');
+            document.getElementById('found-tab').classList.add('tab-active');
+            document.getElementById('lost-tab').classList.remove('tab-active');
+        });
+        
+        // --- Form Submission Handlers ---
+        document.getElementById('lost-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('lost-item').value,
+                category: document.getElementById('lost-category').value,
+                description: document.getElementById('lost-description').value,
+                location: document.getElementById('lost-location').value,
+                date: document.getElementById('lost-date').value,
+                time: document.getElementById('lost-time').value,
+                reporterName: document.getElementById('lost-name').value,
+                contact: document.getElementById('lost-contact').value,
+                status: 'lost'
+            };
+
+            try {
+                const response = await fetch('/api/items', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                if (response.ok) {
+                    showSuccessModal('Lost item report submitted successfully. We will notify you if someone finds your item.');
+                    this.reset();
+                    loadItems(); // Reload items to show the newly submitted item
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+            }
+        });
+        
+        document.getElementById('found-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData();
+            formData.append('name', document.getElementById('found-item').value);
+            formData.append('category', document.getElementById('found-category').value);
+            formData.append('description', document.getElementById('found-description').value);
+            formData.append('location', document.getElementById('found-location').value);
+            formData.append('date', document.getElementById('found-date').value);
+            formData.append('time', document.getElementById('found-time').value);
+            formData.append('reporterName', document.getElementById('found-name').value);
+            formData.append('contact', document.getElementById('found-contact').value);
+            formData.append('status', 'found');
+            formData.append('image', document.getElementById('found-image').files[0]);
+
+            try {
+                const response = await fetch('/api/items', {
+                    method: 'POST',
+                    body: formData
+                });
+                if (response.ok) {
+                    showSuccessModal('Found item report submitted successfully. Thank you for helping return lost items.');
+                    this.reset();
+                    loadItems(); // Reload items to show the newly submitted item
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+            }
+        });
+        
+        // --- Modal Functionality ---
+        function showSuccessModal(message) {
+            document.getElementById('success-message').textContent = message;
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+        
+        document.getElementById('modal-close').addEventListener('click', function() {
+            document.getElementById('success-modal').classList.add('hidden');
+        });
+        
+        // --- Filter Functionality ---
+        document.querySelectorAll('#filter-category, #filter-location, #filter-status').forEach(select => {
+            select.addEventListener('change', applyFilters);
+        });
+
+        // --- Search Functionality ---
+        document.getElementById('search-input').addEventListener('input', applyFilters);
+
+        async function applyFilters() {
+            const filters = {
+                category: document.getElementById('filter-category').value,
+                location: document.getElementById('filter-location').value,
+                status: document.getElementById('filter-status').value,
+                search: document.getElementById('search-input').value.trim()
+            };
+
+            try {
+                const query = new URLSearchParams(filters).toString();
+                const response = await fetch(`/api/items?${query}`);
+                const items = await response.json();
+                displayItems(items);
+            } catch (error) {
+                console.error('Error filtering items:', error);
+            }
+        }
+        
+
+        
+        // --- Item Display and Management ---
+        let allItems = []; // Global to store all items for modal access
+
+        function displayItems(items) {
+            const container = document.getElementById('items-container');
+            container.innerHTML = '';
+
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 col-span-full">No items found. Be the first to report a lost or found item!</p>';
+                return;
+            }
+
+            items.forEach(item => {
+                const itemCard = document.createElement('div');
+                itemCard.className = 'bg-white rounded-lg overflow-hidden shadow-md item-card';
+                const actionText = item.status === 'found' ? 'Claim' : 'Details';
+                itemCard.innerHTML = `
+                    <div class="h-48 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name} found at ${item.location}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">${item.name}</h3>
+                            <span class="inline-block ${getCategoryClass(item.category)} text-xs px-2 py-1 rounded-full">${formatCategory(item.category)}</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        <div class="flex justify-between text-sm text-gray-500">
+                            <span>${formatLocation(item.location)} • ${formatDate(item.date)}</span>
+                            <button class="claim-button text-indigo-600 font-medium hover:underline cursor-pointer" data-id="${item.id}">${actionText}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(itemCard);
+            });
+        }
+
+        async function loadItems() {
+            try {
+                const response = await fetch('/api/items');
+                const items = await response.json();
+                allItems = items; // Store globally for modal access
+                displayItems(items);
+            } catch (error) {
+                console.error('Error loading items:', error);
+                const container = document.getElementById('items-container');
+                container.innerHTML = '<p class="text-center text-red-500 col-span-full">Error loading items. Please try again later.</p>';
+            }
+        }
+
+        function getCategoryClass(category) {
+            const classes = {
+                electronics: 'bg-indigo-100 text-indigo-800',
+                clothing: 'bg-purple-100 text-purple-800',
+                documents: 'bg-blue-100 text-blue-800',
+                accessories: 'bg-green-100 text-green-800',
+                valuables: 'bg-yellow-100 text-yellow-800',
+                other: 'bg-gray-100 text-gray-800'
+            };
+            return classes[category] || classes.other;
+        }
+        
+        function formatCategory(category) {
+            return category.charAt(0).toUpperCase() + category.slice(1);
+        }
+        
+        function formatLocation(location) {
+            const locations = {
+                library: 'Library',
+                cafeteria: 'Cafeteria',
+                auditorium: 'Auditorium',
+                gym: 'Gym',
+                dorm: 'Dormitory',
+                parking: 'Parking Lot'
+            };
+            return locations[location] || location;
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            if (diffDays < 30) return `${Math.floor(diffDays / 7)} week${Math.floor(diffDays / 7) > 1 ? 's' : ''} ago`;
+            return date.toLocaleDateString();
+        }
+        
+        // --- Page Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            loadItems();
+
+            // Event delegation for claim/details buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('claim-button')) {
+                    const id = parseInt(e.target.dataset.id);
+                    const item = allItems.find(i => i.id === id);
+                    if (item) {
+                        showItemModal(item);
+                    }
+                }
+            });
+        });
+
+        // --- Item Details/Claim Modal Handling ---
+        const itemModal = document.getElementById('item-modal');
+        const closeModal = document.getElementById('close-modal');
+        const claimForm = document.getElementById('claim-form');
+
+        function showItemModal(item) {
+            document.getElementById('modal-item-name').textContent = item.name;
+            document.getElementById('modal-item-image').src = item.image;
+            document.getElementById('modal-item-description').textContent = item.description;
+            document.getElementById('modal-item-location').textContent = formatLocation(item.location);
+            document.getElementById('modal-item-date').textContent = formatDate(item.date);
+            document.getElementById('modal-item-status').textContent = item.status.toUpperCase();
+            document.getElementById('modal-item-contact').textContent = item.contact;
+            document.getElementById('modal-item-id').value = item.id;
+            itemModal.classList.remove('hidden');
+        }
+
+        closeModal.addEventListener('click', () => {
+            itemModal.classList.add('hidden');
+        });
+
+        claimForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const claimerName = document.getElementById('claimer-name').value;
+            const claimerContact = document.getElementById('claimer-contact').value;
+            // Here you could send a claim request to backend or email
+            alert(`Claim request submitted for ${document.getElementById('modal-item-name').textContent}. We will contact you at ${claimerContact}.`);
+            itemModal.classList.add('hidden');
+            claimForm.reset();
+        });
+    </script>
+</body>
+</html>
